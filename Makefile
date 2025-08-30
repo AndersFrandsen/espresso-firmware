@@ -1,5 +1,4 @@
 init:
-	west init -l app
 	west update
 
 build-nordic:

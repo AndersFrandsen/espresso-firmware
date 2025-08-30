@@ -14,6 +14,7 @@
 #include "zephyr/toolchain.h"
 #include "zephyr/random/random.h"
 #include <lvgl.h>
+#include "brew_thread.h"
 
 LOG_MODULE_REGISTER(ui, LOG_LEVEL_INF);
 LV_IMG_DECLARE(portafilter);
@@ -36,7 +37,7 @@ static void lv_ui_adjustment_init(void);
 static void lv_ui_extraction_init(void);
 static void lv_event_home_brew_cb(lv_event_t *e);
 static void lv_event_adjustment_go_cb(lv_event_t *e);
-static void lv_event_extraction_stop_cb(lv_event_t *e);
+static void lv_event_extraction_abort_cb(lv_event_t *e);
 
 static void lv_ui_increment_dose_event_cb(lv_event_t *e);
 static void lv_ui_decrement_dose_event_cb(lv_event_t *e);
@@ -448,13 +449,14 @@ static void lv_ui_extraction_init(void)
 
 	lv_obj_set_style_bg_img_src(button, LV_SYMBOL_STOP, 0);
 
-	lv_obj_add_event_cb(button, lv_event_extraction_stop_cb,
+	lv_obj_add_event_cb(button, lv_event_extraction_abort_cb,
 			    LV_EVENT_CLICKED, NULL);
 }
 
-static void lv_event_extraction_stop_cb(lv_event_t *e)
+static void lv_event_extraction_abort_cb(lv_event_t *e)
 {
 	ARG_UNUSED(e);
+	abort_brew();
 	lv_obj_add_flag(view_extract, LV_OBJ_FLAG_HIDDEN);
 	lv_obj_clear_flag(view_home, LV_OBJ_FLAG_HIDDEN);
 }
