@@ -17,9 +17,13 @@ static const struct gpio_dt_spec power_sw =
 	GPIO_DT_SPEC_GET(POWER_SW_NODE, gpios);
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED4_NODE, gpios);
 
+// Expected lower and upper cup weight
 #define WEIGHT_LOWER 80
 #define WEIGHT_UPPER 250
 
+/**
+ * @brief Starts machine pump via power switch
+ */
 static void start_brew(void)
 {
 	gpio_pin_set_dt(&power_sw, 1);
@@ -27,6 +31,9 @@ static void start_brew(void)
 	LOG_INF("Pump ON");
 }
 
+/**
+ * @brief Stops machine pump
+ */
 static void stop_brew(void)
 {
 	gpio_pin_set_dt(&power_sw, 0);
@@ -77,6 +84,13 @@ void brew_thread_entry(void *p1, void *p2, void *p3)
 						cup_weight);
 					brew_start_time = k_uptime_get();
 					start_brew();
+
+					// Show extraction screen
+					app_message_t ui_msg;
+					ui_msg.type = UI_SHOW_EXTRACTION;
+					k_msgq_put(&ui_queue, &ui_msg,
+						   K_NO_WAIT);
+
 					state = STATE_BREWING;
 				}
 			}
@@ -119,14 +133,26 @@ void brew_thread_entry(void *p1, void *p2, void *p3)
 			}
 			break;
 
-		case STATE_DONE:
-			LOG_INF("Brewing complete. Returning to IDLE state.");
+		case STATE_DONE: {
+			LOG_INF("Brewing complete. Showing completed screen.");
 
+			// Show completed screen
+			app_message_t ui_msg;
+			ui_msg.type = UI_SHOW_COMPLETED;
+			k_msgq_put(&ui_queue, &ui_msg, K_NO_WAIT);
+			k_sleep(K_SECONDS(8));
+
+			// Show home screen
+			ui_msg.type = UI_SHOW_HOME;
+			k_msgq_put(&ui_queue, &ui_msg, K_NO_WAIT);
+
+			LOG_INF("Returning to IDLE state.");
 			cup_weight = 0;
 			target_weight_grams = 0;
 			brew_start_time = 0;
 			state = STATE_IDLE;
 			break;
+		}
 		}
 	}
 }

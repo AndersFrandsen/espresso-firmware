@@ -36,7 +36,7 @@ static void touch_isr_callback(const struct device *port,
 
 int main(void)
 {
-	/* Initialize display */
+	// Initialize display
 	const struct device *display_dev;
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev)) {
@@ -44,7 +44,7 @@ int main(void)
 		return 0;
 	}
 
-	/* Initialize ADC sensor */
+	// Initialize ADC sensor
 	const struct device *adc_dev;
 	adc_dev = DEVICE_DT_GET(DT_NODELABEL(nau7802));
 	if (!device_is_ready(adc_dev)) {
@@ -70,7 +70,7 @@ int main(void)
 		NULL, NULL, 3, 0, K_NO_WAIT);
 	k_thread_name_set(brew_tid, "brew_thread");
 
-	/* Initialize touch IRQ */
+	// Initialize touch IRQ
 	if (gpio_is_ready_dt(&touch_irq)) {
 		int err;
 
