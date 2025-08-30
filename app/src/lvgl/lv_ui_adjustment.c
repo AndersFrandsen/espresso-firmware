@@ -34,26 +34,27 @@ void lv_ui_adjustment_init(lv_obj_t *parent, lv_obj_t **view_adjust)
 	lv_color_t coffee_light = lv_color_hex(0xCD853F);
 
 	lv_obj_t *container = lv_obj_create(*view_adjust);
-	lv_obj_set_size(container, 300, 150);
+	lv_obj_set_size(container, 290, 150);
 	lv_obj_align(container, LV_ALIGN_TOP_MID, 0, 0);
-	lv_obj_set_style_bg_color(container, lv_color_hex(0xFFF8DC), 0);
+	lv_obj_set_style_bg_color(container, lv_color_hex(0xc2b37a), 0);
 	lv_obj_set_style_radius(container, 16, 0);
 	lv_obj_set_style_border_color(container, lv_color_hex(0xF5E6D3), 0);
 
 	lv_obj_t *dose = lv_obj_create(container);
-	lv_obj_set_size(dose, 270, 60);
-	// lv_obj_set_style_bg_color(dose, lv_palette_main(LV_PALETTE_GREY), 0);
+	lv_obj_set_size(dose, 260, 65);
 	lv_obj_align(dose, LV_ALIGN_TOP_MID, 0, 0);
+	lv_obj_set_style_bg_opa(dose, LV_OPA_TRANSP, 0);
+	lv_obj_set_style_border_width(dose, 0, 0);
 
 	create_adjustment_control(dose, "Dose", "14", "g",
 				  lv_ui_increment_dose_event_cb,
 				  lv_ui_decrement_dose_event_cb);
 
 	lv_obj_t *ratio = lv_obj_create(container);
-	lv_obj_set_size(ratio, 270, 60);
-	// lv_obj_set_style_bg_color(ratio, lv_palette_main(LV_PALETTE_GREY),
-	// 0);
+	lv_obj_set_size(ratio, 260, 65);
 	lv_obj_align(ratio, LV_ALIGN_BOTTOM_MID, 0, 0);
+	lv_obj_set_style_bg_opa(ratio, LV_OPA_TRANSP, 0);
+	lv_obj_set_style_border_width(ratio, 0, 0);
 
 	create_adjustment_control(ratio, "Ratio", "1:2", "",
 				  lv_ui_increment_ratio_event_cb,
@@ -91,20 +92,20 @@ static void create_adjustment_control(lv_obj_t *parent,
 
 	// Heading
 	lv_obj_t *heading = lv_label_create(parent);
-	lv_obj_add_style(heading, &font_medium, LV_PART_MAIN);
+	lv_obj_set_style_text_font(heading, &poppins_regular_16, 0);
 	lv_label_set_text(heading, heading_text);
 	lv_obj_align(heading, LV_ALIGN_LEFT_MID, 0, 0);
 
 	// Unit Label
 	lv_obj_t *unit_label = lv_label_create(parent);
-	lv_obj_add_style(unit_label, &font_medium, LV_PART_MAIN);
+	lv_obj_set_style_text_font(unit_label, &poppins_bold_16, 0);
 	lv_obj_set_style_text_color(unit_label, color_black, 0);
 	lv_label_set_text(unit_label, unit_text);
 	lv_obj_align(unit_label, LV_ALIGN_CENTER, 55, 0);
 
 	// Value Label
 	lv_obj_t *value_label = lv_label_create(parent);
-	lv_obj_add_style(value_label, &font_medium, LV_PART_MAIN);
+	lv_obj_set_style_text_font(value_label, &poppins_bold_16, 0);
 	lv_obj_set_style_text_color(value_label, color_black, 0);
 	lv_label_set_text(value_label, value_text);
 	lv_obj_align_to(value_label, unit_label, LV_ALIGN_OUT_LEFT_MID, 0, 0);

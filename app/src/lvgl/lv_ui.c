@@ -118,10 +118,10 @@ static void ui_update_task()
 		last_time_ms = msg.payload.status.time_ms;
 
 		int integer_weight = (int)last_weight;
-		lv_label_set_text_fmt(label_weight, "%d g", integer_weight);
+		lv_label_set_text_fmt(label_weight, "%d", integer_weight);
 
 		int seconds = last_time_ms / 1000;
-		lv_label_set_text_fmt(label_time, "%02u sec", seconds);
+		lv_label_set_text_fmt(label_time, "%02u", seconds);
 		break;
 	}
 	case UI_SHOW_EXTRACTION:

@@ -1,6 +1,5 @@
 #include "lv_ui.h"
 #include "lv_ui_completed.h"
-#include "font/lv_font.h"
 #include "core/lv_obj.h"
 #include "core/lv_obj_pos.h"
 #include "core/lv_obj_style.h"
@@ -25,7 +24,7 @@ void lv_ui_completed_init(lv_obj_t *parent, lv_obj_t **view_completed)
 {
 	lv_ui_view_create(parent, view_completed);
 
-	// Success circle with green gradient
+	// Success circle
 	lv_obj_t *circle = lv_obj_create(*view_completed);
 	lv_obj_set_size(circle, 80, 80);
 	lv_obj_set_style_radius(circle, LV_RADIUS_CIRCLE, 0);
@@ -59,13 +58,13 @@ void lv_ui_completed_init(lv_obj_t *parent, lv_obj_t **view_completed)
 	lv_obj_set_width(title, 300);
 	lv_obj_align_to(title, circle, LV_ALIGN_OUT_BOTTOM_MID, 0, 12);
 	lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
-	lv_obj_add_style(title, &font_large, LV_PART_MAIN);
+	lv_obj_set_style_text_font(title, &poppins_bold_22, 0);
 
 	// Subtitle
 	lv_obj_t *subtitle = lv_label_create(*view_completed);
 	lv_label_set_text(subtitle, "Your coffee is ready to enjoy");
 	lv_obj_set_width(subtitle, 300);
-	lv_obj_set_style_text_font(subtitle, &lv_font_montserrat_12, 0);
+	lv_obj_set_style_text_font(subtitle, &poppins_regular_16, 0);
 	lv_obj_set_style_text_align(subtitle, LV_TEXT_ALIGN_CENTER, 0);
 	lv_obj_set_style_text_color(subtitle, lv_color_hex(0x666666), 0);
 	lv_obj_align_to(subtitle, title, LV_ALIGN_OUT_BOTTOM_MID, 0, 4);
@@ -74,11 +73,6 @@ void lv_ui_completed_init(lv_obj_t *parent, lv_obj_t **view_completed)
 	lv_obj_t *results = lv_obj_create(*view_completed);
 	lv_obj_set_size(results, 280, 70);
 	lv_obj_align_to(results, subtitle, LV_ALIGN_OUT_BOTTOM_MID, 0, 12);
-	lv_obj_set_style_bg_color(results, lv_color_white(), 0);
-	lv_obj_set_style_border_color(results, lv_color_hex(0xE5E5E5), 0);
-	lv_obj_set_style_border_width(results, 1, 0);
-	lv_obj_set_style_radius(results, 16, 0);
-	lv_obj_set_style_pad_all(results, 12, 0);
 	lv_obj_set_flex_flow(results, LV_FLEX_FLOW_ROW);
 	lv_obj_set_flex_align(results, LV_FLEX_ALIGN_SPACE_EVENLY,
 			      LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
@@ -95,12 +89,12 @@ void lv_ui_completed_init(lv_obj_t *parent, lv_obj_t **view_completed)
 
 	lv_obj_t *weight_header = lv_label_create(weight_col);
 	lv_label_set_text(weight_header, "Final Weight");
-	lv_obj_set_style_text_font(weight_header, &lv_font_montserrat_12, 0);
+	lv_obj_set_style_text_font(weight_header, &poppins_regular_14, 0);
 	lv_obj_set_style_text_color(weight_header, lv_color_hex(0x666666), 0);
 
 	label_final_weight = lv_label_create(weight_col);
 	lv_label_set_text(label_final_weight, "0g");
-	lv_obj_add_style(label_final_weight, &font_large, LV_PART_MAIN);
+	lv_obj_set_style_text_font(label_final_weight, &poppins_bold_16, 0);
 
 	// Right column - Extraction Time
 	lv_obj_t *time_col = lv_obj_create(results);
@@ -114,12 +108,12 @@ void lv_ui_completed_init(lv_obj_t *parent, lv_obj_t **view_completed)
 
 	lv_obj_t *time_header = lv_label_create(time_col);
 	lv_label_set_text(time_header, "Extraction Time");
-	lv_obj_set_style_text_font(time_header, &lv_font_montserrat_12, 0);
+	lv_obj_set_style_text_font(time_header, &poppins_regular_14, 0);
 	lv_obj_set_style_text_color(time_header, lv_color_hex(0x666666), 0);
 
 	label_final_time = lv_label_create(time_col);
 	lv_label_set_text(label_final_time, "0s");
-	lv_obj_add_style(label_final_time, &font_large, LV_PART_MAIN);
+	lv_obj_set_style_text_font(label_final_time, &poppins_bold_16, 0);
 }
 
 /**
@@ -137,4 +131,5 @@ void lv_ui_completed_set_results(double weight, uint32_t time_ms)
 static void anim_pulse_size(void *obj, int32_t size)
 {
 	lv_obj_set_size(obj, size, size);
+	lv_obj_align(obj, LV_ALIGN_TOP_MID, 0, 40 - size / 2);
 }

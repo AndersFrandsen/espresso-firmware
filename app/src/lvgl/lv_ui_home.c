@@ -1,5 +1,4 @@
 #include "lv_ui.h"
-#include "font/lv_font.h"
 #include "core/lv_event.h"
 #include "core/lv_obj.h"
 #include "core/lv_obj_pos.h"
@@ -61,12 +60,13 @@ void lv_ui_home_init(lv_obj_t *parent, lv_obj_t **view_home)
 	lv_obj_align_to(label, circle, LV_ALIGN_OUT_BOTTOM_MID, 0, 8);
 	lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
 	lv_obj_add_style(label, &font_large, LV_PART_MAIN);
+	lv_obj_set_style_text_font(label, &poppins_bold_22, 0);
 
 	// Joke text
 	lv_obj_t *joke = lv_label_create(*view_home);
 	lv_label_set_text(joke, bad_jokes[sys_rand8_get() % 7]);
 	lv_obj_set_width(joke, 300);
-	lv_obj_set_style_text_font(joke, &lv_font_montserrat_12, 0);
+	lv_obj_set_style_text_font(joke, &poppins_regular_14, 0);
 	lv_obj_set_style_text_align(joke, LV_TEXT_ALIGN_CENTER, 0);
 	lv_obj_set_style_text_color(joke, lv_color_hex(0x666666), 0);
 	lv_obj_align_to(joke, label, LV_ALIGN_OUT_BOTTOM_MID, 0, 8);

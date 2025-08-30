@@ -1,7 +1,20 @@
 #ifndef LV_UI_H
 #define LV_UI_H
 
+#include "font/lv_font.h"
 #include <lvgl.h>
+
+LV_FONT_DECLARE(poppins_bold_16);
+LV_FONT_DECLARE(poppins_bold_22);
+LV_FONT_DECLARE(poppins_bold_28);
+LV_FONT_DECLARE(poppins_regular_14);
+LV_FONT_DECLARE(poppins_regular_16);
+LV_FONT_DECLARE(fa_icons_20);
+LV_FONT_DECLARE(fa_icons_28);
+
+#define FA_SYMBOL_WEIGHT    "\xEF\x97\x8D" /* 0xf5cd */
+#define FA_SYMBOL_STOPWATCH "\xEF\x8B\xB2" /* 0xf2f2 */
+#define FA_SYMBOL_MUG	    "\xEF\x83\xB4" /* 0xf0f4 */
 
 void lv_ui_init(void);
 void lv_ui_view_create(lv_obj_t *parent, lv_obj_t **view);
