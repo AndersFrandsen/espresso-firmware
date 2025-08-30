@@ -1,3 +1,4 @@
+#include "app_messages.h"
 #include <zephyr/kernel.h>
 #include "../../../modules/nau7802_loadcell/drivers/sensor/nau7802_loadcell/nau7802_loadcell.h"
 #include "syscalls/sensor.h"
@@ -6,6 +7,9 @@
 #include "math.h"
 
 LOG_MODULE_REGISTER(sensor_thread, LOG_LEVEL_INF);
+
+// Message queue for sending sensor values to the UI thread
+K_MSGQ_DEFINE(brew_queue, sizeof(app_message_t), 10, 4);
 
 double zero_offset;
 
@@ -53,15 +57,22 @@ void sensor_thread_entry(void *p1, void *p2, void *p3)
 	k_msleep(2000);
 	tare_sensor(adc_dev);
 
+	app_message_t msg;
+	msg.type = SENSOR_WEIGHT_UPDATE;
+
 	double ret;
 
 	while (1) {
 
 		ret = process_sensor_value(adc_dev);
 		if (ret > 0.5) {
-			LOG_INF("Weight: %.1f", ret);
+			msg.payload.current_weight = ret;
+			if (k_msgq_put(&brew_queue, &msg, K_NO_WAIT) != 0) {
+				LOG_WRN("Failed to queue weight update");
+				k_msgq_purge(&brew_queue);
+			}
 		}
 
-		k_msleep(1000);
+		k_msleep(200);
 	}
 }
